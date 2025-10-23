@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+{{ coffee.name }} — Zoraiz Café
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-b from-amber-50 via-yellow-50 to-amber-100 py-12 px-6">
+  <div class="max-w-4xl mx-auto bg-white shadow-xl rounded-2xl overflow-hidden">
+    <div class="grid grid-cols-1 md:grid-cols-2">
+
+      <!-- Image -->
+      {% if coffee.image %}
+      <img src="{{ coffee.image.url }}" alt="{{ coffee.name }}" class="w-full h-80 object-cover md:h-full">
+      {% else %}
+      <div class="w-full h-80 bg-gray-100 flex items-center justify-center text-gray-400 italic">No Image</div>
+      {% endif %}
+
+      <!-- Coffee Info -->
+      <div class="p-8 flex flex-col justify-between">
+        <div>
+          <h1 class="text-4xl font-bold text-amber-800 mb-3">{{ coffee.name }}</h1>
+          <p class="text-gray-600 mb-2">
+            <span class="font-semibold">Origin:</span> {{ coffee.origin }}
+          </p>
+          <p class="text-gray-600 mb-2">
+            <span class="font-semibold">Type:</span> {{ coffee.get_coffee_type_display }}
+          </p>
+
+          <div class="mt-4">
+            <h2 class="text-lg font-semibold text-gray-800 mb-1">Flavor Profile</h2>
+            <p class="text-gray-700 leading-relaxed">{{ coffee.flavor_profile }}</p>
+          </div>
+
+          <div class="mt-4">
+            <h2 class="text-lg font-semibold text-gray-800 mb-1">Description</h2>
+            <p class="text-gray-700 leading-relaxed">{{ coffee.description }}</p>
+          </div>
+        </div>
+
+        <!-- Price & Button -->
+        <div class="mt-6 border-t border-gray-200 pt-4 flex justify-between items-center">
+          <span class="text-2xl font-bold text-amber-800">Rs. {{ coffee.price|floatformat:0 }}</span>
+          <button class="bg-gradient-to-r from-amber-700 to-amber-800 text-white text-sm font-semibold px-6 py-3 rounded-lg hover:from-amber-800 hover:to-amber-900 shadow-md hover:shadow-lg transition duration-300">
+            Order Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Back Button -->
+  <div class="text-center mt-10">
+    <a href="{% url 'zoraiz' %}" class="text-amber-700 hover:text-amber-800 font-semibold transition">
+      ← Back to Coffee List
+    </a>
+  </div>
+</div>
+{% endblock %}

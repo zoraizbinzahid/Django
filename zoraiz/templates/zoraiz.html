@@ -1,0 +1,75 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Zoraiz Café — Our Coffee Varieties
+{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-b from-amber-50 via-yellow-50 to-amber-100 py-14 px-6">
+  <!-- Header -->
+  <div class="text-center mb-12">
+    <h1 class="text-5xl font-extrabold text-amber-800 mb-3 flex items-center justify-center gap-2">
+      ☕ Our Coffee Varieties
+    </h1>
+    <p class="text-gray-700 text-lg max-w-2xl mx-auto">
+      Discover our rich collection of handcrafted coffees from around the world.
+      Freshly brewed. Perfectly roasted. Just for you.
+    </p>
+  </div>
+
+  <!-- Coffee Cards Grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-10 max-w-7xl mx-auto">
+    {% for coffie in coffies %}
+      <div class="bg-white shadow-lg rounded-2xl overflow-hidden transform hover:-translate-y-2 hover:shadow-2xl transition duration-300 flex flex-col">
+        {% if coffie.image %}
+        <a href="{% url 'coffee_detail' coffie.id %}">
+          <img src="{{ coffie.image.url }}" alt="{{ coffie.name }}" class="w-full h-56 object-cover">
+          </a>
+        {% else %}
+          <div class="w-full h-56 bg-gray-100 flex items-center justify-center text-gray-400 italic">No Image</div>
+        {% endif %}
+
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <a href="{% url 'coffee_detail' coffie.id %}">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-1">{{ coffie.name }}</h2>
+            </a>
+            <p class="text-sm text-gray-500 mb-2">
+              Origin: <span class="font-medium text-gray-700">{{ coffie.origin }}</span>
+            </p>
+
+            <p class="text-gray-600 text-sm mb-3">
+              {{ coffie.flavor_profile|truncatewords:15 }}
+            </p>
+
+            <p class="text-gray-700 text-sm italic mb-3">
+              {{ coffie.description|truncatewords:18 }}
+            </p>
+
+            <div class="mt-2">
+              <span class="inline-block bg-gradient-to-r from-amber-700 to-amber-600 text-white text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wide shadow-sm">
+                {{ coffie.get_coffee_type_display }}
+              </span>
+            </div>
+          </div>
+
+          <!-- ✅ Footer: Price + Order Now button -->
+          <div class="mt-5 pt-4 border-t border-gray-200 flex items-center justify-between">
+            <span class="text-lg font-bold text-amber-800">
+              Rs. {{ coffie.price|floatformat:0 }}
+            </span>
+            <button
+              class="bg-gradient-to-r from-amber-700 to-amber-800 text-white text-sm font-semibold px-4 py-2 rounded-lg hover:from-amber-800 hover:to-amber-900 shadow-md hover:shadow-lg transition duration-300">
+              Order Now
+            </button>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="col-span-full text-center text-gray-600 text-lg">
+        No coffee varieties available ☹️
+      </p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

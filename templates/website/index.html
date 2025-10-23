@@ -1,0 +1,52 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Home Page
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-amber-100 via-amber-50 to-amber-100 py-20">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+        <h1 class="text-5xl font-extrabold text-amber-900 mb-4">
+            Welcome to <span class="text-amber-700">Zoraiz Café</span>
+        </h1>
+        <p class="text-lg text-gray-600 mb-8">
+            Sip, Relax, and Enjoy the Finest Coffee Blends Crafted with ❤️ using Django + Tailwind.
+        </p>
+        <a href="/menu" class="bg-amber-800 text-white px-6 py-3 rounded-lg shadow-md hover:bg-amber-700 transition duration-300">
+            ☕ Explore Our Coffee
+        </a>
+    </div>
+</section>
+
+<!-- Featured Coffees -->
+<section class="py-16 bg-white">
+    <div class="max-w-6xl mx-auto px-6">
+        <h2 class="text-3xl font-semibold text-center text-amber-900 mb-10">
+            Our Signature Coffees
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for coffie in coffies %}
+                <div class="bg-amber-50 rounded-2xl shadow-md overflow-hidden hover:scale-105 transform transition duration-300">
+                    <img src="{{ coffie.image.url }}" alt="{{ coffie.name }}" class="w-full h-56 object-cover">
+                    <div class="p-5 text-center">
+                        <h3 class="text-xl font-bold text-amber-800">{{ coffie.name }}</h3>
+                        <p class="text-gray-600 mt-2">{{ coffie.origin }}</p>
+                        <p class="text-sm text-gray-500 mt-1 italic">{{ coffie.get_coffee_type_display }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="bg-amber-900 text-amber-50 py-16 text-center">
+    <h3 class="text-3xl font-bold mb-4">Ready for a Perfect Brew?</h3>
+    <p class="text-amber-200 mb-6">Join us today and discover your next favorite coffee blend.</p>
+    <a href="/contact" class="bg-amber-600 text-white px-8 py-3 rounded-lg shadow-md hover:bg-amber-500 transition duration-300">
+        Contact Us
+    </a>
+</section>
+{% endblock %}

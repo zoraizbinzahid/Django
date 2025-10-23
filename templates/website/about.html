@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+About Page
+{% endblock %}
+
+{% block content %}
+<section class="bg-white py-20">
+    <div class="max-w-5xl mx-auto px-6 text-center">
+        <h1 class="text-4xl font-bold text-amber-900 mb-6">About <span class="text-amber-700">Zoraiz Café</span></h1>
+        <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto mb-8">
+            At <strong>Zoraiz Café</strong>, we believe every cup of coffee tells a story — 
+            a story of passion, flavor, and craftsmanship. Our mission is to bring you the best coffee experience, 
+            handcrafted with love using the freshest beans and perfect blends.
+        </p>
+        <p class="text-gray-500 max-w-3xl mx-auto mb-10">
+            Built using <span class="font-semibold text-amber-700">Django</span> and 
+            <span class="font-semibold text-amber-700">Tailwind CSS</span>, this project blends modern web design 
+            with a smooth backend — just like your favorite latte!
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 mt-12">
+            <div class="bg-amber-50 rounded-xl shadow-md p-6 hover:scale-105 transform transition">
+                <h3 class="text-xl font-semibold text-amber-800 mb-2">☕ Our Mission</h3>
+                <p class="text-gray-600">To serve happiness in every cup and make coffee culture accessible to everyone.</p>
+            </div>
+            <div class="bg-amber-50 rounded-xl shadow-md p-6 hover:scale-105 transform transition">
+                <h3 class="text-xl font-semibold text-amber-800 mb-2">💡 Our Vision</h3>
+                <p class="text-gray-600">To be the most loved coffee destination — online and offline.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
